@@ -1,0 +1,49 @@
+/* Marca de las páginas de demostración de Cumplida. Generado por marca/aplicar.py; se edita en marca/plantillas. */
+:root {
+  color-scheme: light dark;
+  --azul: #1a2b4a; --lienzo: #e7e5e0; --papel-marca: #f8f7f4; --tinta-marca: #141416; --gris: #67645c;
+  --fondo: #f8f7f4; --papel: #ffffff; --tinta: #141416; --suave: #67645c; --linea: #dedbd3;
+  --acento: #1a2b4a; --marca: #1a2b4a; --cabecera: #ffffff; --pie: #e7e5e0;
+  --bien: #2d6a45; --bien-fondo: #e8f2ec; --mal: #a8332f; --mal-fondo: #f8e5e5;
+  --aviso: #7c5a12; --aviso-fondo: #fbf3dc;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0f1a2e; --papel: #16243f; --tinta: #f3f1ec; --suave: #b3ad9f; --linea: #2a3b5e;
+    --acento: #9db8e8; --marca: #f8f7f4; --cabecera: #0f1a2e; --pie: #0b1424;
+    --bien: #7fcf9b; --bien-fondo: #17301f; --mal: #f0938a; --mal-fondo: #351c1b;
+    --aviso: #e8c068; --aviso-fondo: #33280f;
+  }
+}
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--fondo); color: var(--tinta);
+  font: 16px/1.55 Geist, system-ui, -apple-system, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }
+body > main { flex: 1 0 auto; width: 100%; }
+a { color: var(--acento); text-underline-offset: 2px; }
+::selection { background: #e8a33d; color: #1a2b4a; }
+
+.cm-cabecera { background: var(--cabecera); border-bottom: 1px solid var(--linea); }
+.cm-cabecera__dentro { max-width: 760px; margin: 0 auto; padding: 0 16px; height: 60px; display: flex; align-items: center; gap: 14px; }
+.cm-marca { display: inline-flex; color: var(--marca); }
+.cm-marca svg { height: 26px; width: auto; display: block; }
+.cm-separador { width: 1px; height: 22px; background: var(--linea); }
+.cm-proyecto { color: var(--suave); font-size: 15px; font-weight: 500; text-decoration: none; }
+.cm-proyecto:hover { color: var(--tinta); }
+.cm-nav { margin-left: auto; font-size: 14px; }
+.cm-nav a { color: var(--tinta); text-decoration: none; font-weight: 500; }
+.cm-nav a:hover { text-decoration: underline; }
+.cm-corto { display: none; }
+@media (max-width: 560px) {
+  .cm-separador, .cm-proyecto, .cm-largo { display: none; }
+  .cm-corto { display: inline; }
+}
+
+.cm-pie { background: var(--pie); color: var(--suave); font-size: 14px; margin-top: 56px; }
+.cm-pie__dentro { max-width: 760px; margin: 0 auto; padding: 32px 16px 40px; display: grid; gap: 10px; }
+.cm-pie__marca { display: flex; align-items: center; gap: 10px; color: var(--tinta); font-weight: 600; }
+.cm-pie__marca svg { width: 22px; height: 22px; display: block; }
+.cm-pie p { margin: 0; max-width: 72ch; }
+.cm-pie a { color: var(--tinta); }
+.cm-pie__enlaces { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.cm-pie__legal { font-size: 13px; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }

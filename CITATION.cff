@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Si usa este repositorio, cítelo como se indica aquí. Autor: Cumplida."
+title: "cfdi-lector: lector de CFDI 4.0 y 3.3 para JavaScript y Python"
+abstract: "Lee un CFDI 4.0 o 3.3 (ingreso, egreso, traslado, pago y nómina, con el timbre, Pagos 2.0 y 1.0, Nómina 1.2 e impuestos locales) y lo entrega como datos, con avisos de lo que no pudo leer."
+type: software
+authors:
+  - name: "Cumplida"
+    website: "https://cumplida.com"
+    email: "hola@cumplida.com"
+    city: "Zapopan"
+    region: "Jalisco"
+    country: "MX"
+version: "0.1.0"
+date-released: "2026-12-01"
+license: MIT
+repository-code: "https://github.com/Cumplida/cfdi-lector"
+url: "https://cumplida.github.io/cfdi-lector/"
+keywords:
+  - "CFDI"
+  - "SAT"
+  - "México"
+  - "XML"
+  - "factura electrónica"
+  - "complemento de pago"
+  - "nómina"

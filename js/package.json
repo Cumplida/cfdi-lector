@@ -1,0 +1,23 @@
+{
+  "name": "cfdi-lector",
+  "version": "0.1.0",
+  "description": "Lee un CFDI 4.0 o 3.3 (ingreso, egreso, traslado, pago y nómina, con sus complementos) y lo entrega como datos. Tolerante: nunca truena y dice lo que no pudo leer. Sin dependencias; navegador y Node.",
+  "keywords": ["cfdi", "cfdi40", "cfdi33", "sat", "mexico", "xml", "factura", "nomina", "complemento-de-pago", "parser"],
+  "homepage": "https://cumplida.github.io/cfdi-lector/",
+  "repository": { "type": "git", "url": "git+https://github.com/Cumplida/cfdi-lector.git", "directory": "js" },
+  "bugs": { "url": "https://github.com/Cumplida/cfdi-lector/issues" },
+  "license": "MIT",
+  "author": "Cumplida <hola@cumplida.com> (https://cumplida.com)",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./src/index.d.ts", "default": "./src/index.js" },
+    "./package.json": "./package.json"
+  },
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "bin": { "cfdi-lector": "bin/cli.js" },
+  "files": ["src", "bin", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "sideEffects": false,
+  "scripts": { "test": "node --test" }
+}

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cfdi-lector"
+version = "0.1.0"
+description = "Lee un CFDI 4.0 o 3.3 (ingreso, egreso, traslado, pago y nómina, con sus complementos) y lo entrega como datos. Tolerante: nunca truena y dice lo que no pudo leer. Sólo biblioteca estándar."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Cumplida", email = "hola@cumplida.com" }]
+keywords = ["cfdi", "cfdi40", "sat", "mexico", "xml", "factura", "nomina", "complemento de pago"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Natural Language :: Spanish",
+  "Operating System :: OS Independent",
+  "Topic :: Office/Business :: Financial :: Accounting",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Cumplida/cfdi-lector"
+Demostracion = "https://cumplida.github.io/cfdi-lector/"
+Issues = "https://github.com/Cumplida/cfdi-lector/issues"
+
+[project.scripts]
+cfdi-lector = "cfdi_lector.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

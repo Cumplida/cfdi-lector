@@ -1,0 +1,72 @@
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  javascript:
+    name: JavaScript (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Batería compartida (casos.json) y línea de comandos
+        working-directory: js
+        run: node --test
+      - name: El paquete se arma
+        working-directory: js
+        run: npm pack --dry-run
+
+  python:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Batería compartida (casos.json) y línea de comandos
+        working-directory: python
+        run: python -m unittest discover -s tests -v
+
+  paridad:
+    name: JavaScript y Python dan lo mismo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Misma salida JSON y CSV para todos los ejemplos
+        run: |
+          node js/bin/cli.js ejemplos ejemplos/raros > js.json || true
+          PYTHONPATH=python/src python -m cfdi_lector ejemplos ejemplos/raros > py.json || true
+          diff js.json py.json
+          node js/bin/cli.js ejemplos ejemplos/raros --csv > js.csv || true
+          PYTHONPATH=python/src python -m cfdi_lector ejemplos ejemplos/raros --csv > py.csv || true
+          diff js.csv py.csv
+
+  copias:
+    name: Copias al día
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: docs/lib, ejemplos de la página y licencias iguales a su origen
+        run: python3 herramientas/sincronizar.py --revisar
